@@ -1,0 +1,13 @@
+<div class="hire" id="hire">
+  <div>
+    <h2>Work with me</h2>
+    <p class="mute">Want this built for your channel or business? Send a short brief. I reply by email within two days.</p>
+  </div>
+  <form data-hire {% if site.hireAction %}action="{{ site.hireAction }}" method="post"{% elif site.email %}action="mailto:{{ site.email }}" method="post" enctype="text/plain"{% endif %}>
+    <label for="h-name">Name</label><input id="h-name" name="name" type="text" autocomplete="name">
+    <label for="h-email">Email</label><input id="h-email" name="email" type="email" required autocomplete="email">
+    <label for="h-brief">What do you need?</label><textarea id="h-brief" name="message" rows="3"></textarea>
+    <button class="btn" type="submit">Send brief</button>
+    <p class="ok" hidden data-ok>Almost there. Add hireAction or email in site.json so this sends.</p>
+  </form>
+</div>
