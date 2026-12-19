@@ -1,0 +1,46 @@
+---
+layout: base.njk
+title: ""
+---
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="chip sig">New tutorial every week</span>
+      <h1>{{ site.tagline }}</h1>
+      <p class="lead">Short, step by step tutorials you can finish in one sitting. Copy the prompts, follow the steps, ship the result.</p>
+      <div id="signup" class="signbox">
+        {% set fid = "em-hero" %}{% include "signup.njk" %}
+        <p class="fine">{{ site.freePack.title }} and a weekly tutorial. Unsubscribe any time.</p>
+      </div>
+    </div>
+    <div class="term" aria-label="Example prompt and result">
+      <div class="tb"><span></span><span></span><span></span><b>sample-prompt.txt</b></div>
+      <pre><span class="q">&gt; Turn this rough idea into a 30 second script, plain words, one hook line.</span><span class="d">  thinking through your idea...</span><span class="a">  Hook: Nobody tells you this about sleep.
+  Line 2: Your brain cleans itself while you rest.
+  Line 3: Skip it, and the mess stays.</span><span class="q">&gt; <i class="caret"></i></span></pre>
+    </div>
+  </div>
+</div>
+
+<section class="blk" id="guides"><div class="wrap">
+  <div class="sh"><h2>Free tutorials</h2></div>
+  <div class="cards">
+    {% for g in collections.guides %}
+    <a class="card" href="{{ g.url }}">
+      <div class="chips">
+        {% if g.data.category %}<span class="chip sig">{{ g.data.category }}</span>{% endif %}
+        {% if g.data.time %}<span class="chip">{{ g.data.time }}</span>{% endif %}
+        {% if g.data.level %}<span class="chip">{{ g.data.level }}</span>{% endif %}
+      </div>
+      <h3>{{ g.data.title }}</h3>
+      <p>{{ g.data.description }}</p>
+      <span class="go">Read free →</span>
+    </a>
+    {% endfor %}
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap packs">
+  {% include "pack.njk" %}
+  {% include "hire.njk" %}
+</div></section>
