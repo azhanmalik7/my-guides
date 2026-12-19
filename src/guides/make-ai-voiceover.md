@@ -1,5 +1,5 @@
 ---
-title: Make an AI voiceover in 10 minutes
+title: Easy 10 mint tutorial fast and easy test test test
 description: Script, voice and export. No microphone needed. (Sample guide)
 date: 2026-12-19
 category: Voice
