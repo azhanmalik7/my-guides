@@ -1,0 +1,25 @@
+{
+  "name": "Promptwell",
+  "tagline": "Learn AI tools by doing, free.",
+  "description": "Short step by step AI tutorials you can finish in one sitting.",
+  "email": "",
+  "signupAction": "",
+  "signupField": "email",
+  "hireAction": "",
+  "adsClient": "",
+  "freePack": {
+    "title": "40 starter prompts",
+    "blurb": "Get them by email, plus the weekly tutorial."
+  },
+  "pack": {
+    "name": "The Voiceover Workflow Pack",
+    "price": "$19",
+    "link": "#",
+    "blurb": "Everything from the free tutorials, packaged so you can repeat it in minutes.",
+    "bullets": ["30 tested prompts", "5 ready templates", "Step by step workflow PDF"]
+  },
+  "sponsor": {
+    "text": "Your brand here. Sponsored slot for tool companies.",
+    "link": ""
+  }
+}
