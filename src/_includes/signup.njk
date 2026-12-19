@@ -1,0 +1,6 @@
+<form class="signup" data-signup {% if site.signupAction %}action="{{ site.signupAction }}" method="post" target="_blank"{% endif %}>
+  <label class="sr" for="{{ fid }}">Email</label>
+  <input id="{{ fid }}" name="{{ site.signupField or 'email' }}" type="email" required placeholder="you@example.com" autocomplete="email">
+  <button class="btn" type="submit">Get the free pack</button>
+</form>
+<p class="ok" hidden data-ok>Almost there. Add your email service form link in site.json so this sends the pack.</p>
