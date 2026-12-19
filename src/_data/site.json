@@ -1,5 +1,5 @@
 {
-  "name": "Promptwell",
+  "name": "AzhanMalikAi",
   "tagline": "Learn AI tools by doing, free.",
   "description": "Short step by step AI tutorials you can finish in one sitting.",
   "email": "",
@@ -16,7 +16,11 @@
     "price": "$19",
     "link": "#",
     "blurb": "Everything from the free tutorials, packaged so you can repeat it in minutes.",
-    "bullets": ["30 tested prompts", "5 ready templates", "Step by step workflow PDF"]
+    "bullets": [
+      "30 tested prompts",
+      "5 ready templates",
+      "Step by step workflow PDF"
+    ]
   },
   "sponsor": {
     "text": "Your brand here. Sponsored slot for tool companies.",
