@@ -1,0 +1,49 @@
+---
+layout: base.njk
+---
+{% set adHtml %}{% if site.adsClient %}<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="{{ site.adsClient }}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>{% endif %}{% endset %}
+<div class="wrap">
+  <div class="crumb"><a href="/">Free tutorials</a>{% if category %} / {{ category }}{% endif %}</div>
+  <div class="art">
+    <article>
+      {% if category %}<span class="chip sig">{{ category }}</span>{% endif %}
+      <h1>{{ title }}</h1>
+      <div class="meta">
+        {% if time %}<span>{{ time }}</span>{% endif %}
+        {% if level %}<span>{{ level }}</span>{% endif %}
+        <span>{{ date | dateFmt }}</span>
+      </div>
+      <p class="disc"><b>Heads up:</b> some links on this page are affiliate links. They cost you nothing and help keep these tutorials free.</p>
+      <div class="prose">{{ content | injectAd(adHtml) | safe }}</div>
+
+      {% if bonus_link %}
+      <div class="bonus">
+        <div><b>{{ bonus_title or "Bonus: the project file" }}</b><p class="mute small-t">The finished files from this tutorial.</p></div>
+        <a class="btn ghost" href="{{ bonus_link }}" rel="noopener">Get the file</a>
+      </div>
+      {% endif %}
+
+      <h2 class="sec">Want it ready made?</h2>
+      {% include "pack.njk" %}
+      {% include "hire.njk" %}
+      {% if site.sponsor.text %}<div class="spons"><span class="mono">Sponsor</span>{% if site.sponsor.link %}<a href="{{ site.sponsor.link }}" rel="sponsored noopener">{{ site.sponsor.text }}</a>{% else %}<span>{{ site.sponsor.text }}</span>{% endif %}</div>{% endif %}
+    </article>
+
+    <aside class="side" aria-label="Sidebar">
+      {% if tool %}
+      <div class="sidecard">
+        <span class="mono mute">Tool used</span>
+        <h3>{{ tool }}</h3>
+        <p>The one used in this tutorial.</p>
+        {% if tool_link %}<a class="btn" href="{{ tool_link }}" rel="sponsored noopener">Try it</a>{% endif %}
+      </div>
+      {% endif %}
+      <div class="sidecard dark">
+        <span class="mono sig">Free pack</span>
+        <h3>{{ site.freePack.title }}</h3>
+        <p>{{ site.freePack.blurb }}</p>
+        <a class="btn light" href="/#signup">Get the pack</a>
+      </div>
+    </aside>
+  </div>
+</div>
