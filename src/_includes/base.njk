@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+{% if site.adsClient %}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsClient }}" crossorigin="anonymous"></script>{% endif %}
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="logo" href="/"><i></i>{{ site.name }}</a>
+  <nav aria-label="Main">
+    <a class="hide" href="/#guides">Free tutorials</a>
+    <a class="hide" href="/#pack">Pack</a>
+    <a class="hide" href="/#hire">Work with me</a>
+    <a class="btn small" href="/#signup">Free prompt pack</a>
+  </nav>
+</div></header>
+<main>{{ content | safe }}</main>
+<footer><div class="wrap foot">
+  <div><b>{{ site.name }}</b><br>{{ site.description }}</div>
+  <div>Some links are affiliate links. They cost you nothing.</div>
+</div></footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
