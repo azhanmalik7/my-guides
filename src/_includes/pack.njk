@@ -1,0 +1,8 @@
+<div class="pack" id="pack">
+  <span class="mono sig">Paid pack</span>
+  <h3>{{ site.pack.name }}</h3>
+  <p class="soft">{{ site.pack.blurb }}</p>
+  <ul>{% for b in site.pack.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+  <div class="price">{{ site.pack.price }} <small>one time</small></div>
+  <a class="btn light" href="{{ site.pack.link }}" rel="noopener">Get the pack</a>
+</div>
