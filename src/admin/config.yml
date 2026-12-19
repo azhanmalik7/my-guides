@@ -2,7 +2,7 @@ backend:
   name: github
   repo: azhanmalik7/my-guides
   branch: main
-  base_url: https://YOUR-SITE.pages.dev
+  base_url: https://my-guides-58e.pages.dev
   auth_endpoint: api/auth
 
 media_folder: src/assets/uploads
