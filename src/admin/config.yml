@@ -1,0 +1,68 @@
+backend:
+  name: github
+  repo: azhanmalik7/my-guides
+  branch: main
+  base_url: https://YOUR-SITE.pages.dev
+  auth_endpoint: api/auth
+
+media_folder: src/assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    folder: src/guides
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short description, name: description, widget: text }
+      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Category, name: category, widget: string, required: false }
+      - { label: Level, name: level, widget: select, options: [Beginner, Intermediate, Advanced], default: Beginner }
+      - { label: Time to finish, name: time, widget: string, required: false, hint: "Example: 10 min" }
+      - { label: Tool used, name: tool, widget: string, required: false }
+      - { label: Tool affiliate link, name: tool_link, widget: string, required: false }
+      - { label: Bonus file link, name: bonus_link, widget: string, required: false, hint: "Leave empty to hide the bonus box" }
+      - { label: Steps, name: body, widget: markdown, hint: "Each Heading 2 becomes a numbered step. A code block gets a Copy button." }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Site settings
+        file: src/_data/site.json
+        format: json
+        fields:
+          - { label: Site name, name: name, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Description, name: description, widget: text }
+          - { label: Contact email, name: email, widget: string, required: false }
+          - { label: Email service form URL, name: signupAction, widget: string, required: false }
+          - { label: Email field name, name: signupField, widget: string, default: email }
+          - { label: Client form URL (Formspree etc), name: hireAction, widget: string, required: false }
+          - { label: AdSense client ID, name: adsClient, widget: string, required: false }
+          - label: Free pack
+            name: freePack
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Blurb, name: blurb, widget: string }
+          - label: Paid pack
+            name: pack
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Price, name: price, widget: string }
+              - { label: Link, name: link, widget: string }
+              - { label: Blurb, name: blurb, widget: text }
+              - { label: Bullets, name: bullets, widget: list }
+          - label: Sponsor slot
+            name: sponsor
+            widget: object
+            fields:
+              - { label: Text, name: text, widget: string, required: false }
+              - { label: Link, name: link, widget: string, required: false }
